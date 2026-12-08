@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Bill — Fair group expense splitting</title>
+<meta name="description" content="Split group expenses fairly in your browser. Add people and expenses, get the simplest who-pays-whom plan. No sign-up, no install, data stays on your device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>🧾 Split Bill</h1>
+    <p class="tagline" data-i18n="tagline">Split group expenses fairly — no sign-up, no install.</p>
+  </div>
+  <div class="top-controls">
+    <select id="currency" aria-label="Currency">
+      <option value="USD">USD $</option>
+      <option value="EUR">EUR €</option>
+      <option value="GBP">GBP £</option>
+      <option value="JPY">JPY ¥</option>
+      <option value="KRW">KRW ₩</option>
+    </select>
+    <button id="lang-toggle" type="button">日本語</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-i18n="people">People</h2>
+    <div class="row">
+      <input id="person-name" type="text" data-i18n-ph="addPersonPh" placeholder="Name, e.g. Alex" autocomplete="off">
+      <button id="add-person" type="button" data-i18n="add">Add</button>
+    </div>
+    <ul id="people-list" class="chips"></ul>
+    <p id="people-hint" class="muted" data-i18n="noPeople">Add at least 2 people to start.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="addExpense">Add expense</h2>
+    <p id="expense-hint" class="muted" data-i18n="needPeople">Add at least 2 people first.</p>
+    <form id="expense-form">
+      <label><span data-i18n="addExpense">Add expense</span>
+        <input id="expense-title" type="text" data-i18n-ph="expenseTitlePh" placeholder="What was it for? e.g. Dinner" autocomplete="off">
+      </label>
+      <label><span data-i18n="amountPh">Amount</span>
+        <input id="expense-amount" type="number" min="0" step="0.01" inputmode="decimal" data-i18n-ph="amountPh" placeholder="Amount">
+      </label>
+      <label><span data-i18n="paidBy">Paid by</span>
+        <select id="payer"></select>
+      </label>
+      <fieldset>
+        <legend data-i18n="splitAmong">Split among</legend>
+        <div id="participants" class="checks"></div>
+      </fieldset>
+      <button type="submit" data-i18n="addExpenseBtn">Add expense</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="expenses">Expenses</h2>
+    <ul id="expense-list" class="list"></ul>
+    <p><span data-i18n="totalSpent">Total spent</span>: <strong id="total-spent">$0.00</strong></p>
+  </section>
+
+  <section class="card highlight">
+    <h2 data-i18n="balances">Balances</h2>
+    <ul id="balance-list" class="list"></ul>
+    <h2 data-i18n="settlePlan">Who pays whom</h2>
+    <ul id="plan-list" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <div class="row wrap">
+      <button id="export-json" type="button" data-i18n="exportJson">Export JSON</button>
+      <button id="export-csv" type="button" data-i18n="exportCsv">Export CSV</button>
+      <button id="clear-all" type="button" class="danger" data-i18n="clearAll">Clear all</button>
+    </div>
+    <p class="muted small" data-i18n="privacy">Your data never leaves this device. Everything is stored in your browser (localStorage) only.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/shunichi19990314-oss/split-bill">split-bill on GitHub</a> · MIT License</p>
+</footer>
+
+<script src="split.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
